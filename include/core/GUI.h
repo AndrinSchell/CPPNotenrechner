@@ -1,0 +1,18 @@
+#include <imgui.h>
+#include <MainUtils.h>
+
+class MainGUI
+{
+private:
+    bool csvWindowEnabled = false;
+
+    std::vector<Exam> exams;
+public:
+    MainGUI(/* args */);
+    ~MainGUI();
+    void renderUI();
+    void showMainMenuBar();
+    void showCSVWindow();
+};
+
+

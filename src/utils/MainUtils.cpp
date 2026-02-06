@@ -96,5 +96,5 @@ std::vector<Exam> Loader::examsFromCSV(std::string path)
         Exams.push_back(stringToExam(line));
     }
 
-    return std::vector<Exam>();
+    return Exams;
 }

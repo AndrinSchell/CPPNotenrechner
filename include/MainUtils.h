@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -37,7 +38,10 @@ class Topic
 public:
     TopicID id = NO_TOPIC;
     int weight = 100;
+    std::vector<Exam> exams;
 };
+
+
 
 class Loader
 {
@@ -46,8 +50,8 @@ private:
 
 public:
 
-static std::vector<std::string> getCsvLines(std::string path);
-static Exam stringToExam(std::string in);
-static std::vector<Exam> examsFromCSV(std::string path);
+    static std::vector<std::string> getCsvLines(std::string path);
+    static Exam stringToExam(std::string in);
+    static std::vector<Exam> examsFromCSV(std::string path);
 
 };

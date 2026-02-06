@@ -4,6 +4,7 @@
 #include "backends/imgui_impl_sdl2.h"
 #include "backends/imgui_impl_sdlrenderer2.h"
 #include "MainUtils.h"
+#include "GUI.h"
 
 
 std::string gradedPath = "";
@@ -14,6 +15,7 @@ int DebugWindow()
     ImGui::End();
     return 1;
 }
+
 
 
 int main(int argc, char* argv[]) 
@@ -34,7 +36,7 @@ int main(int argc, char* argv[])
         SDL_WINDOWPOS_CENTERED,
         800,
         600,
-        SDL_WINDOW_SHOWN
+        SDL_WINDOW_SHOWN | SDL_WINDOW_MAXIMIZED | SDL_WINDOW_RESIZABLE
     );
     if (window == nullptr) {
         std::cerr << "Window could not be created! SDL_Error: " << SDL_GetError() << std::endl;
@@ -57,6 +59,8 @@ int main(int argc, char* argv[])
 
     ImGui_ImplSDL2_InitForSDLRenderer(window, renderer);
     ImGui_ImplSDLRenderer2_Init(renderer);
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+
     
     bool running = true;
     SDL_Event event;
@@ -65,6 +69,8 @@ int main(int argc, char* argv[])
     float targetDelta = (1000.0f / targetFps);
     int deltaTime = 1;
     Uint64 frameStartTick = SDL_GetTicks();
+
+    MainGUI mainGui = MainGUI();
     
 
     // Main loop
@@ -89,14 +95,9 @@ int main(int argc, char* argv[])
         SDL_RenderClear(renderer);
 
         ImGui::ShowDemoWindow();
+        ImGui::DockSpaceOverViewport();
 
-        ImGui::Begin("CSV Handler");
-        static char buf1[128] = ""; ImGui::InputText("Path", buf1, IM_ARRAYSIZE(buf1));
-        if(ImGui::Button("Open"))
-            Loader::examsFromCSV(std::string(buf1));
-        ImGui::End();
-
-
+        mainGui.renderUI();
 
         ImGui::Render();
         ImGui_ImplSDLRenderer2_RenderDrawData(ImGui::GetDrawData(), renderer);
