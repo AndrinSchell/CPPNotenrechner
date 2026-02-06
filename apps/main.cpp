@@ -3,6 +3,17 @@
 #include <imgui.h>
 #include "backends/imgui_impl_sdl2.h"
 #include "backends/imgui_impl_sdlrenderer2.h"
+#include "MainUtils.h"
+
+
+std::string gradedPath = "";
+
+int DebugWindow()
+{
+    ImGui::Begin("Grades File Path");
+    ImGui::End();
+    return 1;
+}
 
 
 int main(int argc, char* argv[]) 
@@ -74,12 +85,18 @@ int main(int argc, char* argv[])
         ImGui_ImplSDL2_NewFrame();
         ImGui::NewFrame();
 
-        SDL_SetRenderDrawColor(renderer, 50, 150, 200, 255);
+        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
         SDL_RenderClear(renderer);
 
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-        SDL_Rect rect = {300, 200, 200, 200};
-        SDL_RenderFillRect(renderer, &rect);
+        ImGui::ShowDemoWindow();
+
+        ImGui::Begin("CSV Handler");
+        static char buf1[128] = ""; ImGui::InputText("Path", buf1, IM_ARRAYSIZE(buf1));
+        if(ImGui::Button("Open"))
+            Loader::examsFromCSV(std::string(buf1));
+        ImGui::End();
+
+
 
         ImGui::Render();
         ImGui_ImplSDLRenderer2_RenderDrawData(ImGui::GetDrawData(), renderer);
