@@ -12,8 +12,40 @@ void MainGUI::renderUI()
 {
     showMainMenuBar();
     showCSVWindow();
-
+    showSummaryWindow();
 }
+
+void MainGUI::showExamTable()
+{
+    if(!exams.empty())
+    {
+
+        if (ImGui::BeginTable("Exams", 3))
+        {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::Text("Exam Name");
+            ImGui::TableNextColumn();
+            ImGui::Text("Grade");
+            for (Exam ex : exams)
+            {
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::Text(ex.name.c_str());
+                ImGui::TableNextColumn();
+                ImGui::Text("%f", ex.grade);
+            }
+            ImGui::EndTable();
+        }
+
+    }  
+    else
+    {
+        ImGui::Text("No exams loaded");
+    }
+}
+
+
 
 void MainGUI::showCSVWindow()
 {
@@ -24,31 +56,59 @@ void MainGUI::showCSVWindow()
     if(ImGui::Button("Open"))
         exams = Loader::examsFromCSV(std::string(buf1));
     ImGui::Separator();
-    if(!exams.empty())
-    {
-
-        if (ImGui::BeginTable("Exams", 3))
-            {
-                ImGui::TableNextRow();
-                ImGui::TableNextColumn();
-                ImGui::Text("Exam Name");
-
-                ImGui::TableNextColumn();
-                ImGui::Text("Grade");
-                for (Exam ex : exams)
-                {
-                    ImGui::TableNextRow();
-                    ImGui::TableNextColumn();
-                    ImGui::Text(ex.name.c_str());
-                    ImGui::TableNextColumn();
-                    ImGui::Text("%f", ex.grade);
-                }
-                ImGui::EndTable();
-            }
-    }
+    showExamTable();
     ImGui::End();
 }
 
+void MainGUI::showSummaryWindow()
+{
+    ImGui::Begin("Summary");
+    showSummaryTable();
+
+    if(ImGui::CollapsingHeader("Exams"))
+    {
+        showExamTable();
+    }
+    ImGui::End();
+
+}
+
+void MainGUI::showSummaryTable()
+{
+    if(exams.empty())
+    {
+        ImGui::Text("No exams loaded");
+        return;
+    }
+    gradeCalc.setExams(exams);
+
+    
+    if (ImGui::BeginTable("Summary", 4))
+    {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        ImGui::Text("Topic");
+        ImGui::TableNextColumn();
+        ImGui::Text("Average Season 1");
+        ImGui::TableNextColumn();
+        ImGui::Text("Average Season 2");
+        ImGui::TableNextColumn();
+        ImGui::Text("Exams Total");
+        for (Topic topic : gradeCalc.topics)
+        {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::Text(TopicIDToString(topic.id).c_str());
+            ImGui::TableNextColumn();
+            ImGui::Text("%f", gradeCalc.getAvgTopicGrade(topic, 1));
+            ImGui::TableNextColumn();
+            ImGui::Text("%f", gradeCalc.getAvgTopicGrade(topic, 2));
+            ImGui::TableNextColumn();
+            ImGui::Text("%i", topic.exams.size());
+        }
+        ImGui::EndTable();
+    }
+}
 
 void MainGUI::showMainMenuBar()
 {
@@ -65,16 +125,6 @@ void MainGUI::showMainMenuBar()
                 ImGui::EndMenu();
             }
             
-            ImGui::EndMenu();
-        }
-        if (ImGui::BeginMenu("Edit"))
-        {
-            if (ImGui::MenuItem("Undo", "Ctrl+Z")) {}
-            if (ImGui::MenuItem("Redo", "Ctrl+Y", false, false)) {} // Disabled item
-            ImGui::Separator();
-            if (ImGui::MenuItem("Cut", "Ctrl+X")) {}
-            if (ImGui::MenuItem("Copy", "Ctrl+C")) {}
-            if (ImGui::MenuItem("Paste", "Ctrl+V")) {}
             ImGui::EndMenu();
         }
         ImGui::EndMainMenuBar();

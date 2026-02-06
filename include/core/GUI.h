@@ -13,6 +13,10 @@ public:
     void renderUI();
     void showMainMenuBar();
     void showCSVWindow();
+    void showSummaryWindow();
+    void showExamTable();
+    void showSummaryTable();
+    GradeCalculator gradeCalc = GradeCalculator();
 };
 
 

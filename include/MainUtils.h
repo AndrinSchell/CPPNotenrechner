@@ -16,8 +16,13 @@ enum TopicID
     CH,
     WR,
     EN,
+    IDAF,
+    IDPA,
     NO_TOPIC
 };
+
+TopicID stringToTopicID(std::string in);
+std::string TopicIDToString(TopicID in);
 
 struct Exam
 {
@@ -25,11 +30,11 @@ struct Exam
     float grade = 0.0f;
     int season = 0;
     TopicID topic_id = NO_TOPIC;
-    bool confirmed = false;
+    bool confirmed = true;;
     int weight = 100;
     void print()
     {
-        printf("name: %s, grade:%f, season:%i, topic id: %i, confirmed: %f, weight: %i \n",name.c_str(),grade,season,topic_id,confirmed,weight);
+        printf("name: %s, grade:%f, season:%i, topic id: %s, confirmed: %f, weight: %i \n",name.c_str(),grade,season,TopicIDToString(topic_id).c_str(),confirmed,weight);
     }
 };
 
@@ -41,6 +46,20 @@ public:
     std::vector<Exam> exams;
 };
 
+class GradeCalculator
+{
+private:
+public:
+    GradeCalculator();
+    ~GradeCalculator();
+    std::vector<Topic> topics;
+
+    void addExams(std::vector<Exam> exams);
+    void setExams(std::vector<Exam> exams);
+    void addExam(Exam exam);
+    float getAvgTopicGrade(Topic top, int season);
+
+};
 
 
 class Loader

@@ -1,5 +1,112 @@
 #include "MainUtils.h"
 
+TopicID stringToTopicID(std::string in)
+{
+    if (in == "CH")
+    {
+        return CH;
+    }else 
+    if (in == "DE")
+    {
+        return DE;
+    }else
+    if (in == "MTG")
+    {
+        return MTG;
+    }else 
+    if (in == "MTS")
+    {
+        return MTS;
+    }
+    else 
+    if (in == "WR")
+    {
+        return WR;
+    }else 
+    if (in == "PH")
+    {
+        return PH;
+    }else
+    if (in == "EN")
+    {
+        return EN;
+    }else 
+    if (in == "FR")
+    {
+        return FR;
+    }else 
+    if (in == "IDAF")
+    {
+        return IDAF;
+    }else 
+    if (in == "GP")
+    {
+        return GP;
+    }else
+    if (in == "IDPA")
+    {
+        return IDPA;
+    }
+    else
+    {
+        printf("Warning topic: %s not handled \n",in.c_str());
+        return NO_TOPIC;
+    }
+}
+std::string TopicIDToString(TopicID in)
+{
+    if (in == CH)
+    {
+        return "CH";
+    }else 
+    if (in == DE)
+    {
+        return "DE";
+    }else
+    if (in == MTG)
+    {
+        return "MTG";
+    }else 
+    if (in == MTS)
+    {
+        return "MTS";
+    }
+    else 
+    if (in == WR)
+    {
+        return "WR";
+    }else 
+    if (in == PH)
+    {
+        return "PH";
+    }else
+    if (in == EN)
+    {
+        return "EN";
+    }else 
+    if (in == FR)
+    {
+        return "FR";
+    }
+    else 
+    if (in == IDAF)
+    {
+        return "IDAF";
+    }else 
+    if (in == GP)
+    {
+        return "GP";
+    }else
+    if (in == IDPA)
+    {
+        return "IDPA";
+    }
+    else
+    {
+        return "NO_TOPIC";
+    }
+}
+
 std::vector<std::string> Loader::getCsvLines(std::string path)
 {
     std::vector<std::string> lines;
@@ -39,46 +146,10 @@ Exam Loader::stringToExam(std::string in)
     Exam result;
     result.name     = vals[0];
     result.grade    = std::stof(vals[2]);
-    result.weight   = std::stof(vals[3]) * 100;
+    result.weight   = std::stof(vals[3]) * 100.0f;
     result.season   = std::stof(vals[4]);
 
-    if (vals[1] == "CH")
-    {
-        result.topic_id = CH;
-    }else 
-    if (vals[1] == "DE")
-    {
-        result.topic_id = DE;
-    }else
-    if (vals[1] == "MTG")
-    {
-        result.topic_id = MTG;
-    }else 
-    if (vals[1] == "MTS")
-    {
-        result.topic_id = MTS;
-    }
-    else 
-    if (vals[1] == "WR")
-    {
-        result.topic_id = WR;
-    }else 
-    if (vals[1] == "PH")
-    {
-        result.topic_id = PH;
-    }else
-    if (vals[1] == "EN")
-    {
-        result.topic_id = EN;
-    }else 
-    if (vals[1] == "FR")
-    {
-        result.topic_id = FR;
-    }
-    else
-    {
-        result.topic_id = NO_TOPIC;
-    }
+    result.topic_id = stringToTopicID(vals[1]);
     result.print();
     return result;
 }
@@ -95,6 +166,110 @@ std::vector<Exam> Loader::examsFromCSV(std::string path)
         }
         Exams.push_back(stringToExam(line));
     }
-
     return Exams;
+}
+
+GradeCalculator::GradeCalculator()
+{
+    Topic topic = Topic();
+    topic.id = PH;
+    topic.weight = 66;
+    topics.push_back(topic);
+
+    topic.id = CH;
+    topic.weight = 33;
+    topics.push_back(topic);
+
+    topic.id = GP;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = MTG;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = MTS;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = DE;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = EN;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = FR;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = IDAF;
+    topic.weight = 50;
+    topics.push_back(topic);
+
+    topic.id = IDPA;
+    topic.weight = 50;
+    topics.push_back(topic);
+
+    topic.id = WR;
+    topic.weight = 100;
+    topics.push_back(topic);
+
+    topic.id = NO_TOPIC;
+    topic.weight = 0;
+    topics.push_back(topic);
+}
+
+void GradeCalculator::addExams(std::vector<Exam> exams)
+{
+    for(Exam ex : exams)
+    {
+        addExam(ex);
+    }
+}
+
+void GradeCalculator::setExams(std::vector<Exam> exams)
+{
+    for(Topic &topic : topics)
+    {
+        topic.exams.clear();
+    }
+    for(Exam ex : exams)
+    {
+        addExam(ex);
+    }
+}
+void GradeCalculator::addExam(Exam exam)
+{
+    for (Topic &topic : topics)
+    {
+        if(exam.topic_id == topic.id)
+        {
+            topic.exams.push_back(exam);
+            return;
+        }
+
+    }
+}
+
+float GradeCalculator::getAvgTopicGrade(Topic top, int season)
+{
+    float sum = 0.0f;
+    int count = 0;
+    for(Exam exam : top.exams)
+    {
+        if (exam.confirmed && exam.season == season)
+        {
+            sum += exam.grade * (exam.weight / 100.0f);
+            count++;
+        }
+        
+    }
+    return sum / count;
+}
+
+GradeCalculator::~GradeCalculator()
+{
+
 }
