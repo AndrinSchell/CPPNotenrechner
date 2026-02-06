@@ -1,0 +1,27 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "description": "CMAKE TEST",
+            "hidden": false,
+            "generator": "Visual Studio 17 2022",
+            "binaryDir": "${workspaceFolder}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPOER_COMPILE_COMMANDS": "YES"
+            }
+        },
+        {
+            "name": "latop-default",
+            "description": "CMAKE TEST",
+            "hidden": false,
+            "generator": "Visual Studio 18 2026",
+            "binaryDir": "${workspaceFolder}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPOER_COMPILE_COMMANDS": "YES"
+            }
+        }
+    ]
+}

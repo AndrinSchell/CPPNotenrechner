@@ -1,0 +1,95 @@
+The Mental Model
+Think of CMake as a recipe book for building your C++ project. The main file is CMakeLists.txt, which tells CMake:
+
+What you're building (executable, library, etc.)
+What source files to compile
+What other libraries you need
+How to find and link those libraries
+
+Basic Structure
+Here's a minimal CMakeLists.txt:
+cmakecmake_minimum_required(VERSION 3.10)
+project(MyProject)
+
+add_executable(my_app main.cpp)
+This creates an executable called my_app from main.cpp. Simple enough.
+Adding Libraries: The Three Main Scenarios
+1. Header-Only Libraries (easiest)
+If the library is just .h or .hpp files:
+cmake# Tell CMake where to find the headers
+include_directories(path/to/library/include)
+
+add_executable(my_app main.cpp)
+That's it. Now you can #include from that library.
+2. Libraries You Build Yourself (from source)
+If you have the library's source code in your project:
+cmake# Add the library's directory (which has its own CMakeLists.txt)
+add_subdirectory(libs/some_library)
+
+add_executable(my_app main.cpp)
+
+# Link your executable to the library
+target_link_libraries(my_app PRIVATE some_library)
+3. System-Installed Libraries (most common)
+For libraries installed on your system (via apt, brew, vcpkg, etc.):
+cmake# Find the library
+find_package(LibraryName REQUIRED)
+
+add_executable(my_app main.cpp)
+
+# Link it
+target_link_libraries(my_app PRIVATE LibraryName::LibraryName)
+Real Example: Adding JSON Library (nlohmann/json)
+Let's say you want to use the popular JSON library:
+cmakecmake_minimum_required(VERSION 3.10)
+project(MyProject)
+
+# Find the library (assumes it's installed)
+find_package(nlohmann_json REQUIRED)
+
+add_executable(my_app 
+    main.cpp
+    parser.cpp
+)
+
+# Link it to your executable
+target_link_libraries(my_app PRIVATE nlohmann_json::nlohmann_json)
+Key Commands You'll Use
+
+include_directories(path) - Where to find header files (older style)
+target_include_directories(target PRIVATE path) - Modern way to add headers
+find_package(Name REQUIRED) - Find installed libraries
+add_subdirectory(path) - Add a subfolder with its own CMakeLists.txt
+target_link_libraries(target PRIVATE library) - Link libraries to your target
+
+PRIVATE vs PUBLIC vs INTERFACE
+When you see target_link_libraries(my_app PRIVATE some_lib):
+
+PRIVATE - Only my_app needs this library
+PUBLIC - my_app needs it AND anyone who links to my_app needs it too
+INTERFACE - my_app doesn't need it, but anyone linking to my_app does
+
+For executables, use PRIVATE. For libraries you're creating, think about whether dependents need it too.
+The Modern CMake Pattern (Best Practice)
+cmakecmake_minimum_required(VERSION 3.10)
+project(MyProject)
+
+# Find your libraries
+find_package(SomeLib REQUIRED)
+
+# Create your target
+add_executable(my_app main.cpp)
+
+# Set properties on your specific target (not globally)
+target_include_directories(my_app PRIVATE include/)
+target_link_libraries(my_app PRIVATE SomeLib::SomeLib)
+target_compile_features(my_app PRIVATE cxx_std_17)
+Use target_* commands instead of global commands. This keeps things clean and prevents conflicts.
+Common Issues When Adding Libraries
+Problem: "Could not find package"
+Solution: Make sure the library is installed and CMake can find it. You might need to set CMAKE_PREFIX_PATH to where the library is installed.
+Problem: Linker errors about undefined references
+Solution: You found the headers but didn't link the library. Add target_link_libraries().
+Problem: Header files not found during compilation
+Solution: Add the include path with target_include_directories().
+Does this help clarify things? If you have a specific library you want to add, I can walk you through the exact steps for that one.
