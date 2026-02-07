@@ -50,17 +50,21 @@ class GradeCalculator
 {
 private:
 public:
-    GradeCalculator();
+    std::vector<Exam> all_exams = {};
+    GradeCalculator(std::vector<Exam> exams);
     ~GradeCalculator();
     std::vector<Topic> topics;
 
+    // Adds exams to Topics
     void addExams(std::vector<Exam> exams);
+    // Overrides all exams for topics with the provided list (they have to be in the list)
     void setExams(std::vector<Exam> exams);
+    // Adds a singe exam to a topic
     void addExam(Exam exam);
+    // Returns the average grade for a specific topic
     float getAvgTopicGrade(Topic top, int season);
 
 };
-
 
 class Loader
 {

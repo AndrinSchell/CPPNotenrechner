@@ -1,4 +1,5 @@
 #include <iostream>
+#include <filesystem>
 #include <SDL.h>
 #include <imgui.h>
 #include "backends/imgui_impl_sdl2.h"
@@ -15,8 +16,6 @@ int DebugWindow()
     ImGui::End();
     return 1;
 }
-
-
 
 int main(int argc, char* argv[]) 
 {
@@ -70,7 +69,16 @@ int main(int argc, char* argv[])
     int deltaTime = 1;
     Uint64 frameStartTick = SDL_GetTicks();
 
-    MainGUI mainGui = MainGUI();
+    std::filesystem::path dataPath = std::filesystem::current_path() / "data" / "exams.csv";
+
+    if(!std::filesystem::exists(dataPath))
+    {
+        printf("No CSV found! This is currently unhandled Application will close now");
+        return 1;
+    }
+    
+    GradeCalculator Calc = GradeCalculator(Loader::examsFromCSV(dataPath.string()));
+    MainGUI mainGui = MainGUI(Calc);
     
 
     // Main loop

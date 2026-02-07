@@ -1,3 +1,4 @@
+#pragma once
 #include <imgui.h>
 #include <MainUtils.h>
 
@@ -8,7 +9,7 @@ private:
 
     std::vector<Exam> exams;
 public:
-    MainGUI(/* args */);
+    MainGUI(GradeCalculator& Calc);
     ~MainGUI();
     void renderUI();
     void showMainMenuBar();
@@ -16,7 +17,7 @@ public:
     void showSummaryWindow();
     void showExamTable();
     void showSummaryTable();
-    GradeCalculator gradeCalc = GradeCalculator();
+    GradeCalculator *gradeCalc;
 };
 
 

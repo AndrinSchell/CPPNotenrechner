@@ -1,7 +1,9 @@
 #include <GUI.h>
 
-MainGUI::MainGUI(/* args */)
+
+MainGUI::MainGUI(GradeCalculator& calc)
 {
+    gradeCalc = &calc;
 }
 
 MainGUI::~MainGUI()
@@ -17,9 +19,8 @@ void MainGUI::renderUI()
 
 void MainGUI::showExamTable()
 {
-    if(!exams.empty())
+    if(!gradeCalc->all_exams.empty())
     {
-
         if (ImGui::BeginTable("Exams", 3))
         {
             ImGui::TableNextRow();
@@ -37,7 +38,6 @@ void MainGUI::showExamTable()
             }
             ImGui::EndTable();
         }
-
     }  
     else
     {
@@ -45,16 +45,15 @@ void MainGUI::showExamTable()
     }
 }
 
-
-
 void MainGUI::showCSVWindow()
 {
     if(!csvWindowEnabled)
         return;
     ImGui::Begin("CSV Manager");
     static char buf1[128] = "C:\\Dev\\Repos\\CPPNotenrechner\\data\\daten.csv"; ImGui::InputText("Path", buf1, IM_ARRAYSIZE(buf1));
-    if(ImGui::Button("Open"))
-        exams = Loader::examsFromCSV(std::string(buf1));
+    if(ImGui::Button("Load"))
+        gradeCalc->setExams(Loader::examsFromCSV(std::string(buf1)));
+    ImGui::Text("Warning: loading trough this function will overwrite the current CSV.");
     ImGui::Separator();
     showExamTable();
     ImGui::End();
@@ -75,13 +74,11 @@ void MainGUI::showSummaryWindow()
 
 void MainGUI::showSummaryTable()
 {
-    if(exams.empty())
+    if(gradeCalc->all_exams.empty())
     {
         ImGui::Text("No exams loaded");
         return;
     }
-    gradeCalc.setExams(exams);
-
     
     if (ImGui::BeginTable("Summary", 4))
     {
@@ -94,15 +91,15 @@ void MainGUI::showSummaryTable()
         ImGui::Text("Average Season 2");
         ImGui::TableNextColumn();
         ImGui::Text("Exams Total");
-        for (Topic topic : gradeCalc.topics)
+        for (Topic topic : gradeCalc->topics)
         {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             ImGui::Text(TopicIDToString(topic.id).c_str());
             ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc.getAvgTopicGrade(topic, 1));
+            ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 1));
             ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc.getAvgTopicGrade(topic, 2));
+            ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 2));
             ImGui::TableNextColumn();
             ImGui::Text("%i", topic.exams.size());
         }

@@ -169,7 +169,7 @@ std::vector<Exam> Loader::examsFromCSV(std::string path)
     return Exams;
 }
 
-GradeCalculator::GradeCalculator()
+GradeCalculator::GradeCalculator(std::vector<Exam> exams)
 {
     Topic topic = Topic();
     topic.id = PH;
@@ -219,6 +219,9 @@ GradeCalculator::GradeCalculator()
     topic.id = NO_TOPIC;
     topic.weight = 0;
     topics.push_back(topic);
+
+    setExams(exams);
+    all_exams = exams;
 }
 
 void GradeCalculator::addExams(std::vector<Exam> exams)
@@ -240,6 +243,7 @@ void GradeCalculator::setExams(std::vector<Exam> exams)
         addExam(ex);
     }
 }
+
 void GradeCalculator::addExam(Exam exam)
 {
     for (Topic &topic : topics)
