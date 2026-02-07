@@ -124,7 +124,6 @@ std::vector<std::string> Loader::getCsvLines(std::string path)
         }
         lines.push_back(line);
     }
-    std::cout << (lines[1]) << std::endl;
     return lines;
 }
 
@@ -150,7 +149,6 @@ Exam Loader::stringToExam(std::string in)
     result.season   = std::stof(vals[4]);
 
     result.topic_id = stringToTopicID(vals[1]);
-    result.print();
     return result;
 }
 std::vector<Exam> Loader::examsFromCSV(std::string path)
