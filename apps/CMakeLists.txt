@@ -13,9 +13,9 @@ add_custom_command(
 # Copy grades
 add_custom_command(
     TARGET CPPNotenrechner POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "$<TARGET_FILE:SDL2::SDL2>"
-        $<TARGET_FILE_DIR:CPPNotenrechner>
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${PROJECT_SOURCE_DIR}/data"
+        "$<TARGET_FILE_DIR:CPPNotenrechner>/data"
 )
 
 # Add other executables simmilarly
