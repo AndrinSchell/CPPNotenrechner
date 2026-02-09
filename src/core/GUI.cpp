@@ -15,6 +15,7 @@ void MainGUI::renderUI()
     showMainMenuBar();
     showCSVWindow();
     showSummaryWindow();
+    showAddWindow();
 }
 
 void MainGUI::showExamTable()
@@ -121,9 +122,57 @@ void MainGUI::showMainMenuBar()
                 }
                 ImGui::EndMenu();
             }
-            
+            ImGui::EndMenu();
+        }
+        if (ImGui::BeginMenu("Exams"))
+        {
+            if(ImGui::MenuItem("Add"))
+            {
+                addWindowEnabled = !addWindowEnabled;
+            }
             ImGui::EndMenu();
         }
         ImGui::EndMainMenuBar();
     }
+}
+
+void MainGUI::showAddWindow()
+{
+    if(!addWindowEnabled)
+        return;
+    static char bufName[128] = "";
+    static float buGrade = 0.0f;
+
+    ImGui::Begin("Add Exam");
+
+    if (ImGui::BeginTable("Add", 4))
+    {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        ImGui::Text("Exam Name");
+        ImGui::TableNextColumn();
+        ImGui::Text("Topic");
+        ImGui::TableNextColumn();
+        ImGui::Text("Grade");
+        ImGui::TableNextColumn();
+        ImGui::Text("Semester");
+
+        ImGui::TableNextRow();
+
+        ImGui::TableNextColumn();
+        ImGui::InputText("",bufName,IM_ARRAYSIZE(bufName));
+        if(ImGui::BeginCombo("","Topic"))
+        {
+            for(Topic tp : gradeCalc->topics)
+            {
+                // TODO Selectables?
+            }
+        }
+
+        
+        ImGui::EndTable();
+    }
+    
+
+    ImGui::End();
 }

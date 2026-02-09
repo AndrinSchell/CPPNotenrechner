@@ -6,6 +6,7 @@ class MainGUI
 {
 private:
     bool csvWindowEnabled = false;
+    bool addWindowEnabled = false;
 
     std::vector<Exam> exams;
 public:
@@ -17,6 +18,7 @@ public:
     void showSummaryWindow();
     void showExamTable();
     void showSummaryTable();
+    void showAddWindow();
     GradeCalculator *gradeCalc;
 };
 
