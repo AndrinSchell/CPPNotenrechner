@@ -12,6 +12,12 @@ MainGUI::~MainGUI()
 
 void MainGUI::renderUI()
 {
+    if(reload_exams)
+    {
+        gradeCalc->all_exams = Loader::examsFromCSV(Loader::CSVPath.string());
+        gradeCalc->setExams(gradeCalc->all_exams);
+        reload_exams = false;
+    }
     showMainMenuBar();
     showCSVWindow();
     showSummaryWindow();
@@ -22,14 +28,14 @@ void MainGUI::showExamTable()
 {
     if(!gradeCalc->all_exams.empty())
     {
-        if (ImGui::BeginTable("Exams", 3))
+        if (ImGui::BeginTable("Exams", 2))
         {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             ImGui::Text("Exam Name");
             ImGui::TableNextColumn();
             ImGui::Text("Grade");
-            for (Exam ex : exams)
+            for (Exam ex : gradeCalc->all_exams)
             {
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
@@ -174,6 +180,7 @@ void MainGUI::showAddWindow()
         res.season = bufSeason;
         res.topic_id = topicBuff.id;
         Loader::appendExamCSV(Loader::CSVPath.string(), res);
+        reload_exams = true;
     }
     
     ImGui::End();

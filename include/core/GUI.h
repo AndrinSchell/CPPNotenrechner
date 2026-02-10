@@ -11,8 +11,11 @@ private:
 
     std::vector<Exam> exams;
 public:
+
     MainGUI(GradeCalculator& Calc);
     ~MainGUI();
+
+    bool reload_exams = false;
     void renderUI();
     void showMainMenuBar();
     void showCSVWindow();
