@@ -1,5 +1,7 @@
 #include "MainUtils.h"
 
+std::filesystem::path Loader::CSVPath;
+
 TopicID stringToTopicID(std::string in)
 {
     if (in == "CH")
@@ -124,6 +126,7 @@ std::vector<std::string> Loader::getCsvLines(std::string path)
         }
         lines.push_back(line);
     }
+    inFile.close();
     return lines;
 }
 
@@ -151,6 +154,20 @@ Exam Loader::stringToExam(std::string in)
     result.topic_id = stringToTopicID(vals[1]);
     return result;
 }
+
+std::string Loader::examToCSVString(Exam exam)
+{
+    //Pr�fung;Fach;Note;Gewichtung ;Semester
+    char del = ';';
+    std::string result = "";
+    result += exam.name+del;
+    result += TopicIDToString(exam.topic_id)+del;
+    result += std::to_string(exam.grade)+del;
+    result += std::to_string(exam.weight)+del;
+    result += std::to_string(exam.season)+del;
+    return result;
+}
+
 std::vector<Exam> Loader::examsFromCSV(std::string path)
 {
     std::vector<Exam> Exams;
@@ -165,6 +182,15 @@ std::vector<Exam> Loader::examsFromCSV(std::string path)
         Exams.push_back(stringToExam(line));
     }
     return Exams;
+}
+
+bool Loader::appendExamCSV(std::string path,Exam exam)
+{
+    std::ofstream outFile(path,std::ios_base::app);
+    outFile << examToCSVString(exam) << std::endl;
+    outFile.close();
+    
+    return true;
 }
 
 GradeCalculator::GradeCalculator(std::vector<Exam> exams)

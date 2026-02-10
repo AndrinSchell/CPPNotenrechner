@@ -4,6 +4,7 @@
 #include <vector>
 #include <string>
 #include <sstream>
+#include <filesystem>
 
 enum TopicID
 {
@@ -72,9 +73,12 @@ class Loader
 private:
 
 public:
+    static std::filesystem::path CSVPath;
 
     static std::vector<std::string> getCsvLines(std::string path);
     static Exam stringToExam(std::string in);
+    static std::string examToCSVString(Exam exam);
     static std::vector<Exam> examsFromCSV(std::string path);
+    static bool appendExamCSV(std::string path,Exam exam);
 
 };

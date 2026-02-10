@@ -76,6 +76,7 @@ int main(int argc, char* argv[])
         printf("No CSV found! This is currently unhandled Application will close now");
         return 1;
     }
+    Loader::CSVPath = dataPath;
     
     GradeCalculator Calc = GradeCalculator(Loader::examsFromCSV(dataPath.string()));
     MainGUI mainGui = MainGUI(Calc);

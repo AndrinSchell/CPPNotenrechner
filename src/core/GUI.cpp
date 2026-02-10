@@ -167,7 +167,13 @@ void MainGUI::showAddWindow()
     ImGui::Text("Please review values before adding, there is no validation.");
     if (ImGui::Button("Add Exam"))
     {
-        /* code */
+        Exam res = Exam();
+        res.confirmed = true;
+        res.name = bufName;
+        res.grade = bufGrade;
+        res.season = bufSeason;
+        res.topic_id = topicBuff.id;
+        Loader::appendExamCSV(Loader::CSVPath.string(), res);
     }
     
     ImGui::End();
