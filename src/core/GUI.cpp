@@ -141,38 +141,34 @@ void MainGUI::showAddWindow()
     if(!addWindowEnabled)
         return;
     static char bufName[128] = "";
-    static float buGrade = 0.0f;
+    static float bufGrade = 0.0f;
+    static Topic topicBuff;
+    static int bufSeason = 0;
+    static int bufWeight = 100;
 
     ImGui::Begin("Add Exam");
-
-    if (ImGui::BeginTable("Add", 4))
+    ImGui::InputText("Exam Name",bufName,IM_ARRAYSIZE(bufName));
+    if(ImGui::BeginCombo("Topic",TopicIDToString(topicBuff.id).c_str()))
     {
-        ImGui::TableNextRow();
-        ImGui::TableNextColumn();
-        ImGui::Text("Exam Name");
-        ImGui::TableNextColumn();
-        ImGui::Text("Topic");
-        ImGui::TableNextColumn();
-        ImGui::Text("Grade");
-        ImGui::TableNextColumn();
-        ImGui::Text("Semester");
-
-        ImGui::TableNextRow();
-
-        ImGui::TableNextColumn();
-        ImGui::InputText("",bufName,IM_ARRAYSIZE(bufName));
-        if(ImGui::BeginCombo("","Topic"))
+        for(Topic tp : gradeCalc->topics)
         {
-            for(Topic tp : gradeCalc->topics)
+            if(ImGui::Selectable(TopicIDToString(tp.id).c_str()))
             {
-                // TODO Selectables?
+                topicBuff = tp;
             }
+            if (tp.id == topicBuff.id)
+            ImGui::SetItemDefaultFocus();
         }
-
-        
-        ImGui::EndTable();
+        ImGui::EndCombo();
+    }
+    ImGui::InputFloat("Grade", &bufGrade);
+    ImGui::InputInt("Weight %", &bufWeight);
+    ImGui::InputInt("Season", &bufSeason);
+    ImGui::Text("Please review values before adding, there is no validation.");
+    if (ImGui::Button("Add Exam"))
+    {
+        /* code */
     }
     
-
     ImGui::End();
 }
