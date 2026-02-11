@@ -57,12 +57,18 @@ void MainGUI::showCSVWindow()
     if(!csvWindowEnabled)
         return;
     ImGui::Begin("CSV Manager");
-    static char buf1[128] = "C:\\Dev\\Repos\\CPPNotenrechner\\data\\daten.csv"; ImGui::InputText("Path", buf1, IM_ARRAYSIZE(buf1));
+    ImGui::Text("Enter a path to the new csv file or edit the one in the shown path.");
+    
+    static char buf1[128] = ""; 
+    snprintf(buf1, sizeof(buf1), "%s", Loader::CSVPath.string().c_str());
+    ImGui::InputText("Path", buf1, IM_ARRAYSIZE(buf1));
     if(ImGui::Button("Load"))
         gradeCalc->setExams(Loader::examsFromCSV(std::string(buf1)));
-    ImGui::Text("Warning: loading trough this function will overwrite the current CSV.");
     ImGui::Separator();
-    showExamTable();
+    if(ImGui::CollapsingHeader("Exams Loaded"))
+    {
+        showExamTable();
+    }
     ImGui::End();
 }
 

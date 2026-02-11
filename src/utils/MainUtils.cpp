@@ -290,7 +290,7 @@ float GradeCalculator::getAvgTopicGrade(Topic top, int season)
         if (exam.confirmed && exam.season == season)
         {
             sum += exam.grade * (exam.weight / 100.0f);
-            count++;
+            count += exam.weight / 100.0f;
         }
         
     }
