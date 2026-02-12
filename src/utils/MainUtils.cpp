@@ -309,13 +309,16 @@ float GradeCalculator::getGradeNeeded(Topic top, int season,float gradeWanted)
             count += exam.weight / 100.0f;
         }
     }
-    count++;
-    count *= (gradeWanted);
     if (count == 0)
         return 0.0f;
+    count++;
+    count *= gradeWanted;
     
-    return count - sum;
-    return 0.0f;
+    float result = count - sum;
+    if(result < 1.0f)
+        return 1.0f;
+    else
+        return count - sum;
 }
 
 GradeCalculator::~GradeCalculator()
