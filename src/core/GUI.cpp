@@ -93,7 +93,7 @@ void MainGUI::showSummaryTable()
         return;
     }
     
-    if (ImGui::BeginTable("Summary", 4))
+    if (ImGui::BeginTable("Summary", 6))
     {
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
@@ -101,7 +101,11 @@ void MainGUI::showSummaryTable()
         ImGui::TableNextColumn();
         ImGui::Text("Average Season 1");
         ImGui::TableNextColumn();
+        ImGui::Text("Grade needed for 3.75 S1");
+        ImGui::TableNextColumn();
         ImGui::Text("Average Season 2");
+        ImGui::TableNextColumn();
+        ImGui::Text("Grade needed for 3.75 S2");
         ImGui::TableNextColumn();
         ImGui::Text("Exams Total");
         for (Topic topic : gradeCalc->topics)
@@ -112,7 +116,11 @@ void MainGUI::showSummaryTable()
             ImGui::TableNextColumn();
             ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 1));
             ImGui::TableNextColumn();
+            ImGui::Text("%f", gradeCalc->getGradeNeeded(topic, 1,3.75));
+            ImGui::TableNextColumn();
             ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 2));
+            ImGui::TableNextColumn();
+            ImGui::Text("%f", gradeCalc->getGradeNeeded(topic, 2,3.75));
             ImGui::TableNextColumn();
             ImGui::Text("%i", topic.exams.size());
         }

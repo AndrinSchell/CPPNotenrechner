@@ -297,6 +297,27 @@ float GradeCalculator::getAvgTopicGrade(Topic top, int season)
     return sum / count;
 }
 
+float GradeCalculator::getGradeNeeded(Topic top, int season,float gradeWanted)
+{
+    float sum = 0.0f;
+    int count = 0;
+    for(Exam exam : top.exams)
+    {
+        if (exam.confirmed && exam.season == season)
+        {
+            sum += exam.grade * (exam.weight / 100.0f);
+            count += exam.weight / 100.0f;
+        }
+    }
+    count++;
+    count *= (gradeWanted);
+    if (count == 0)
+        return 0.0f;
+    
+    return count - sum;
+    return 0.0f;
+}
+
 GradeCalculator::~GradeCalculator()
 {
 
