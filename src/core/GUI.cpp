@@ -93,34 +93,51 @@ void MainGUI::showSummaryTable()
         return;
     }
     
-    if (ImGui::BeginTable("Summary", 6))
+    if (ImGui::BeginTable("Zusammefassung", 6))
     {
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
-        ImGui::Text("Topic");
+        ImGui::Text("Fach");
         ImGui::TableNextColumn();
-        ImGui::Text("Average Season 1");
+        ImGui::Text("Schnitt S1");
         ImGui::TableNextColumn();
-        ImGui::Text("Grade needed for 3.75 S1");
+        ImGui::Text("3.75 mit (S1)");
         ImGui::TableNextColumn();
-        ImGui::Text("Average Season 2");
+        ImGui::Text("Schnitt S2");
         ImGui::TableNextColumn();
-        ImGui::Text("Grade needed for 3.75 S2");
+        ImGui::Text("3.75 mit (S2)");
         ImGui::TableNextColumn();
-        ImGui::Text("Exams Total");
+        ImGui::Text("Prüfungen");
         for (Topic topic : gradeCalc->topics)
         {
+
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             ImGui::Text(TopicIDToString(topic.id).c_str());
             ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 1));
+            float avgS1 = gradeCalc->getAvgTopicGrade(topic, 1);
+            if(avgS1 > 0)
+                ImGui::Text("%.3f", avgS1);
+            else
+                ImGui::Text("");
             ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc->getGradeNeeded(topic, 1,3.75));
+            float neededS1 = gradeCalc->getGradeNeeded(topic, 1,3.75);
+            if(neededS1 > 0)
+                ImGui::Text("%.3f", neededS1);
+            else
+                ImGui::Text("");                
             ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc->getAvgTopicGrade(topic, 2));
-            ImGui::TableNextColumn();
-            ImGui::Text("%f", gradeCalc->getGradeNeeded(topic, 2,3.75));
+            float avgS2 = gradeCalc->getAvgTopicGrade(topic, 2);
+            if(avgS2 > 0)
+                ImGui::Text("%.3f", avgS2);
+            else
+                ImGui::Text("");  
+            ImGui::TableNextColumn();                              
+            float neededS2 = gradeCalc->getGradeNeeded(topic, 2,3.75);
+            if(neededS2 > 0)
+                ImGui::Text("%.3f", neededS2);
+            else
+                ImGui::Text("");                
             ImGui::TableNextColumn();
             ImGui::Text("%i", topic.exams.size());
         }
