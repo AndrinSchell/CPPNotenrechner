@@ -64,7 +64,8 @@ public:
     void addExam(Exam exam);
     // Returns the average grade for a specific topic
     float getAvgTopicGrade(Topic top, int season);
-
+    // Returns the grade Needed for input grade
+    float getGradeNeeded(Topic top, int season,float gradeWanted);
 };
 
 class Loader
