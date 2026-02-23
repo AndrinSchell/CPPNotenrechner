@@ -22,6 +22,7 @@ void MainGUI::renderUI()
     showCSVWindow();
     showSummaryWindow();
     showAddWindow();
+    showNeededCalcWindow();
 }
 
 void MainGUI::showExamTable()
@@ -214,5 +215,42 @@ void MainGUI::showAddWindow()
         reload_exams = true;
     }
     
+    ImGui::End();
+}
+
+void MainGUI::showNeededCalcWindow()
+{
+    if(!neededCalcEnabled)
+        return;
+
+    static Topic topicBuff;
+    static float wantedBuff;
+    static int seasonBuff;
+    ImGui::Begin("Benötigte Note");
+    if(ImGui::BeginCombo("Fach",TopicIDToString(topicBuff.id).c_str()))
+    {
+        for(Topic tp : gradeCalc->topics)
+        {
+            if(ImGui::Selectable(TopicIDToString(tp.id).c_str()))
+            {
+                topicBuff = tp;
+            }
+            if (tp.id == topicBuff.id)
+            ImGui::SetItemDefaultFocus();
+        }
+        ImGui::EndCombo();
+    }  
+    ImGui::InputFloat("Gewollte Note",&wantedBuff);
+    ImGui::InputInt("Semester",&seasonBuff);
+    static bool wasCalculated = false;
+    static float res = 0.0f;
+    if(ImGui::SmallButton("Berechne"))
+    {
+        res = gradeCalc->getGradeNeeded(topicBuff, seasonBuff, wantedBuff);
+        wasCalculated = true;
+    }
+    if(wasCalculated)
+    ImGui::Text("Benötigt: %f",res);
+
     ImGui::End();
 }
