@@ -163,7 +163,7 @@ std::string Loader::examToCSVString(Exam exam)
     result += exam.name+del;
     result += TopicIDToString(exam.topic_id)+del;
     result += std::to_string(exam.grade)+del;
-    result += std::to_string(exam.weight)+del;
+    result += std::to_string(exam.weight/100)+del;
     result += std::to_string(exam.season)+del;
     return result;
 }
